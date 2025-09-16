@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="/create" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Nome</label>
+    <input class="form-control" name="nome" required>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Estilo de atributos</label>
+    <select class="form-select" name="estilo" required>
+      <option value="heroico">Heróico (4d6 discard lowest)</option>
+      <option value="classico">Clássico (3d6 em ordem)</option>
+      <option value="aventureiro">Aventureiro (3d6 distribuir)</option>
+    </select>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Raça</label>
+    <select class="form-select" name="raca" required>
+      <option value="humano">Humano</option>
+      <option value="elfo">Elfo</option>
+      <option value="anao">Anão</option>
+      <!-- se quiser adicionar: halfling -->
+    </select>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Classe</label>
+    <select class="form-select" name="classe" required>
+      <option value="guerreiro">Guerreiro</option>
+      <option value="ladrao">Ladrão</option>
+      <option value="mago">Mago</option>
+    </select>
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary">Gerar personagem</button>
+  </div>
+</form>
+{% endblock %}

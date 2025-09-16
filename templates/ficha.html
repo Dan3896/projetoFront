@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>Ficha do Personagem</h3>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h4 class="card-title">{{ personagem.nome }}</h4>
+      <p><strong>Raça:</strong> {{ personagem.raca.nome }} &nbsp; | &nbsp;
+         <strong>Classe:</strong> {{ personagem.classe.nome }}</p>
+      <p><strong>Movimento:</strong> {{ personagem.raca.movimento }}m &nbsp; | &nbsp;
+         <strong>Infravisão:</strong> {{ personagem.raca.infravisao }}m &nbsp; | &nbsp;
+         <strong>Alinhamento:</strong> {{ personagem.raca.alinhamento }}</p>
+
+      <h5>Atributos</h5>
+      <ul>
+        {% for k, v in personagem.atributos.valores.items() %}
+          <li><strong>{{ k }}:</strong> {{ v }}</li>
+        {% endfor %}
+      </ul>
+
+      <h5>Habilidades Raciais</h5>
+      <p>{{ personagem.raca.habilidades | join(', ') }}</p>
+
+      <h5>Habilidades de Classe</h5>
+      <p>{{ personagem.classe.habilidades | join(', ') }}</p>
+    </div>
+  </div>
+
+  <a href="/" class="btn btn-secondary">Criar outro</a>
+{% endblock %}

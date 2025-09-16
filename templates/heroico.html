@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h4>Distribuição Heróica — escolha qual nota vai em cada atributo</h4>
+  <p>Valores gerados: <strong>{{ valores }}</strong></p>
+
+  <form method="post" action="/heroico" class="row g-3">
+    {% for atributo in atributos %}
+      <div class="col-md-6">
+        <label class="form-label">{{ atributo }}</label>
+        <select class="form-select" name="{{ atributo }}" required>
+          <option value="">Escolha...</option>
+          {% for v in valores %}
+            <option value="{{ v }}">{{ v }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endfor %}
+    <div class="col-12">
+      <button class="btn btn-success">Confirmar mapeamento</button>
+    </div>
+  </form>
+{% endblock %}
